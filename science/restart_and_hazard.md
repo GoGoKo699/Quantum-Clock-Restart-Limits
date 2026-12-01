@@ -25,6 +25,8 @@ x=\gamma\mu.
 
 The intrinsic hazard assumption is $`0\le h_0(t)\le\Gamma`$ almost everywhere. Equivalently, its survival $`S(t)=\Pr(X>t)`$ is locally absolutely continuous, $`S(0)=1`$, and $`-S'(t)\le\Gamma S(t)`$. A finite-rate clock has no atom at zero. The bounded hazard permits noncompletion at infinity.
 
+For paired signed ticks, the [joint restart transform](signed_restart_accounting.md) keeps the reverse count accumulated during each failed attempt as well as the total wait.
+
 ## Exact renewal transform and moments
 
 Let $`F_\gamma(s)=\mathbb E[e^{-sT}]`$. Conditioning on whether the intrinsic tick or the first reset occurs first gives

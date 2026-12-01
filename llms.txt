@@ -9,6 +9,7 @@ Question routes:
 - Follow the project-defined thirty milestones: learning/MILESTONES.md, with a worked two-stage explanation in learning/README.md.
 - Which events and registers count? science/model.md.
 - What does an unobserved restart do to the full physical waiting time? science/restart_and_hazard.md.
+- How do unobserved faults change a clock with observed forward and reverse ticks? science/signed_restart_accounting.md.
 - Why is the delayed-exponential hazard envelope sharp? science/restart_and_hazard.md, fixed-mean theorem and scalar optimizer.
 - Why can no bounded-rate finite classical Markov network beat an Erlang ladder? science/classical_optimum.md.
 - Does the coherent construction hide growing Hamiltonian or tick strength? science/quantum_construction.md.

@@ -87,7 +87,7 @@ Thus the trace lost from the no-tick state is exactly the probability of an obse
 The clock model imposes
 
 ```math
-\inf_{c\in\mathbb R}\|H-cI\|\le\Gamma,
+\inf_{c\in\mathbb R}\lVert H-cI\rVert\le\Gamma,
 \qquad
 K+\sum_bL_b^\dagger L_b\le\Gamma I.
 ```
@@ -164,8 +164,12 @@ Slowing a clock can improve per-tick regularity. For a calibrated period $`\mu`$
 
 This quantity charges the complete period as well as tick regularity. The [timing proof](../science/timing_diffusion.md) establishes a quantum improvement in this metric too. It first takes the observation-time limit for each fixed device and then optimizes designs in the weak-fault limit. It does not provide a uniform short-time guarantee or a free calibration procedure.
 
+## 10. Keep the signed reward with the elapsed time
+
+With paired jumps, a forward tick and a hidden fault both land in the same state. A reverse tick lands at the other port and subtracts one from the count. Start a block immediately after one forward tick and end it at the next. Record its full duration and its reward, one minus the number of reverse ticks. In the [signed restart extension](../science/signed_restart_accounting.md), compare the reward with the mean rate times the duration before taking the second moment. This keeps the correlation between a block's time and its signed output.
+
 ## What the bridge establishes
 
 The anchor supplies the open-system and record-conditioning foundations. Standard restart theory supplies the renewal identities, and existing clock research supplies the clean coherent construction and accuracy-resolution antecedents. This project supplies the specified hidden-reset resource model, the sharp relaxed envelope, the exact classical optimization, the bounded-strength quantum transfer and their timekeeping consequences. [Related work](../references/RELATED_WORK.md) gives the detailed attribution.
 
-The [thirty milestones](MILESTONES.md) organize this route from individual events to the full comparison. Keep the scope visible throughout: all internal memory is reset, faults are unobserved, ticks are unsigned, native strengths are globally bounded, and the classical comparator is an autonomous finite-state Markov jump clock. Local decoherence, surviving feedback memory, arbitrary classical oscillators and microscopic thermodynamic reset costs are separate questions.
+The [thirty milestones](MILESTONES.md) organize this route from individual events to the full comparison. Keep the scope of the main unsigned comparison visible: all internal memory is reset, faults are unobserved, ticks are unsigned, native strengths are globally bounded, and the classical comparator is an autonomous finite-state Markov jump clock. Local decoherence, surviving feedback memory, arbitrary classical oscillators and microscopic thermodynamic reset costs are separate questions.

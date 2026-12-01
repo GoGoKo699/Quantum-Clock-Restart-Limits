@@ -50,7 +50,7 @@ b=10^{-4},
 \quad w=\frac32.
 ```
 
-Consequently $`bI\leq Q\leq I`$ and $`\|Q\|=1`$. There are no intrinsic uncounted channels. The nominal generator uses the tick operators
+Consequently $`bI\leq Q\leq I`$ and $`\lVert Q\rVert=1`$. There are no intrinsic uncounted channels. The nominal generator uses the tick operators
 
 ```math
 J_j=\sqrt{q_j}\,|\psi\rangle\langle j|,

@@ -37,7 +37,7 @@ where
 ```
 The $`L_b`$ channels are uncounted intrinsic events. The declared strength scale $`\Gamma>0`$ obeys
 ```math
-\inf_{c\in\mathbb R}\|H-cI\|\leq\Gamma,\qquad
+\inf_{c\in\mathbb R}\lVert H-cI\rVert\leq\Gamma,\qquad
 K+\sum_bL_b^\dagger L_b\leq\Gamma I.
 ```
 The second bound is on the total nominal event effect, including all tick channels. It is not a separate allowance of $`\Gamma`$ for each channel. The resource convention uses the specified physical event decomposition. Adding irrelevant identity jumps does not strengthen a clock.
