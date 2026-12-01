@@ -37,6 +37,10 @@ An explicit 32-level static phase clock at $`\Gamma=1`$ and $`R=2000`$ has tick 
 
 The [finite example](science/finite_example.md) gives its state, Hamiltonian, complete tick effect, reset map and sensitivity test. These are reproducible floating-point witnesses, rather than interval certificates or the proof of the asymptotic exponent.
 
+## Signed ticks with a reverse jump
+
+With a counted reverse jump, the passive counter keeps reverse ticks that occurred before each hidden restart. The [signed restart transform](science/signed_restart_accounting.md) records both the elapsed time and the reverse count. This gives an independent renewal calculation of the matched-rate qutrit gain proved in [Quantum-Clock-Entropy-Limits](https://github.com/GoGoKo699/Quantum-Clock-Entropy-Limits), where the affinity, restart-rate and loop-phase dependence are worked out.
+
 ## What the comparison charges
 
 The classical comparison includes arbitrary finite, time-homogeneous Markov clock networks, with the sum of every state's internal-transition and tick rates at most $`\Gamma`$. Quantum clocks obey a centered Hamiltonian norm bound and a total intrinsic jump-effect bound at the same scale. Fault reset opportunities at rate $`\gamma`$ are additional in both classes.

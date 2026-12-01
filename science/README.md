@@ -29,4 +29,6 @@ For the calibrated tick-count estimator, the long-time limit is taken at each fi
 ```
 The quantum advantage therefore persists in an elapsed-time metric as well as in tick regularity. This is a statement about autonomous finite-state Markov classical clocks versus the specified finite quantum clock class, with complete unobserved resets; it is not a bound on arbitrary classical oscillators or generic decoherence.
 
+The [signed restart extension](signed_restart_accounting.md) combines hidden faults with counted jumps of opposite signs. It tracks net output and all elapsed waiting time, then tests a qutrit against the optimal qubit at a matched net rate.
+
 Use [source comparisons](../references/RELATED_WORK.md) to separate inherited ingredients from the added result. The [verification guide](../verification/README.md) maps the finite checks to the analytical claims they support.

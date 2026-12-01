@@ -12,6 +12,10 @@ Use Python 3.10 or later. The classical and quantum matrix calculations use the 
 
 The reported matrix environment is NumPy 2.3.5 and SciPy 1.17.0. No quantum hardware, external dataset, preparation oracle or network access is required.
 
+## Signed-tick companion
+
+The [signed accounting note](../science/signed_restart_accounting.md#reproduction-at-fixed-rate) records the positive-block moments for the finite qutrit. The companion code checks the block calculation against the tilted generator and isolates the fixed-family boundaries.
+
 ## Exact classical benchmark
 
     python verification/check_classical.py --output verification/classical_validation.json
