@@ -1,6 +1,6 @@
 # Restart accounting for signed ticks
 
-[Scientific overview](README.md) · [Unsigned restart transform](restart_and_hazard.md#exact-renewal-transform-and-moments) · [Signed precision and phase frontier](https://github.com/GoGoKo699/Quantum-Clock-Entropy-Limits/blob/6db674c6316f5893a6dc373872e0604c9ec578e1/science/signed_restart_frontier.md)
+[Scientific overview](README.md) · [Unsigned restart transform](restart_and_hazard.md#exact-renewal-transform-and-moments) · [Signed precision and phase frontier](https://github.com/GoGoKo699/Quantum-Clock-Entropy-Limits/blob/e55bc0279a0233fdc33595e3c54c602ac567e135/science/signed_restart_frontier.md)
 
 With a forward and a reverse tick, a fault erases the internal clock state while the passive counter retains every signed increment. This changes which information the restart formula must carry. Intervals from one forward tick to the next regenerate the full clockwork, and a block records both its elapsed time and the number of intervening reverse ticks.
 
@@ -14,7 +14,7 @@ J_-=\sqrt{\Gamma r}\,\lvert b\rangle\langle a\rvert,\qquad
 r=e^{-\Sigma}\in(0,1].
 ```
 
-The jumps contribute $+1$ and $-1$ to the passive counter, respectively. The intrinsic jump effect is $Q=\Gamma(P_b+rP_a)\leq\Gamma I$ and the Hamiltonian satisfies $\inf_c\|H-cI\|\leq B$. Independent faults at rate $\gamma$ implement $\gamma(P_a\operatorname{Tr}\rho-\rho)$ and contribute zero to the count. The affinity $\Sigma$ specifies the intrinsic rate ratio. A physical entropy balance for the restart interface requires a model for its implementation.
+The jumps contribute $+1$ and $-1$ to the passive counter, respectively. The intrinsic jump effect is $Q=\Gamma(P_b+rP_a)\leq\Gamma I$ and the Hamiltonian satisfies $`\inf_c\lVert H-cI\rVert\leq B`$. Independent faults at rate $\gamma$ implement $\gamma(P_a\mathrm{Tr}\rho-\rho)$ and contribute zero to the count. The affinity $\Sigma$ specifies the intrinsic rate ratio. A physical entropy balance for the restart interface requires a model for its implementation.
 
 ## Joint transform of duration and reverse count
 
@@ -22,7 +22,7 @@ Let $X$ be the time to the next positive tick in the fault-free process starting
 
 ```math
 \begin{aligned}
-A(s,z)&=\mathbb E\big[e^{-sX}z^{M_X};\ X<\infty\big],\\
+A(s,z)&=\mathbb E\big[e^{-sX}z^{M_X};\ X\lt\infty\big],\\
 S(s,z)&=\int_0^\infty e^{-st}\mathbb E\big[z^{M_t};\ X>t\big]\,dt.
 \end{aligned}
 ```
@@ -33,7 +33,7 @@ For $\mathcal J_\pm(\rho)=J_\pm\rho J_\pm^\dagger$, the intrinsic evolution up t
 \mathcal K_z(\rho)=-i[H,\rho]-\tfrac12\{Q,\rho\}+z\mathcal J_-(\rho).
 ```
 
-The weights are generated only by reverse recycling. The trace of $e^{t\mathcal K_z}P_a$ is the weighted survival and $\operatorname{Tr}(\mathcal J_+e^{t\mathcal K_z}P_a)$ is the weighted positive-tick density. Consequently $S(s,z)=\operatorname{Tr}[(sI-\mathcal K_z)^{-1}P_a]$ and $A(s,z)=\operatorname{Tr}[\mathcal J_+(sI-\mathcal K_z)^{-1}P_a]$ wherever the integrals converge.
+The weights are generated only by reverse recycling. The trace of $e^{t\mathcal K_z}P_a$ is the weighted survival and $\mathrm{Tr}(\mathcal J_+e^{t\mathcal K_z}P_a)$ is the weighted positive-tick density. Consequently $S(s,z)=\mathrm{Tr}[(sI-\mathcal K_z)^{-1}P_a]$ and $A(s,z)=\mathrm{Tr}[\mathcal J_+(sI-\mathcal K_z)^{-1}P_a]$ wherever the integrals converge.
 
 Let $T$ be the actual interval to the next positive tick after a positive tick and $M$ the total number of reverse ticks during it. A successful attempt before the next fault has transform $A(s+\gamma,z)$. An attempt ending at a fault has transform $\gamma S(s+\gamma,z)$ because the Poisson fault has density $\gamma e^{-\gamma t}$. The ensuing attempt begins from $P_a$ independently. Thus the joint transform is
 
@@ -46,9 +46,9 @@ G_\gamma(s,z)=\mathbb E[e^{-sT}z^M]
 Each failed attempt contributes both its time and its earlier reverse ticks. Equivalently,
 
 ```math
-G_\gamma(s,z)=\operatorname{Tr}\!\left[
+G_\gamma(s,z)=\mathrm{Tr}\!\left[
 \mathcal J_+
-\big((s+\gamma)I-\mathcal K_z-\gamma P_a\operatorname{Tr}\big)^{-1}P_a
+\big((s+\gamma)I-\mathcal K_z-\gamma P_a\mathrm{Tr}\big)^{-1}P_a
 \right].
 ```
 
@@ -80,7 +80,7 @@ For $\Gamma=B=1$, $r=4/5$, $\gamma=1/25$, and the zero-diagonal Hermitian qutrit
 | $\mathbb EM^2$ | 1.839021952512 |
 | $\mathbb E(TM)$ | 3.521844005499 |
 
-These moments give $j=0.056081515159$ and $D_3=0.536656141115$, in agreement with the tilted generator. The best qubit with the same rate and resource budgets is resonant with coupling $0.850516065172$ and $D_2=0.565239184927$. The signed precisions are $0.104501767263$ and $0.099217316589$, a **5.326% gain** for the qutrit. The [companion proof](https://github.com/GoGoKo699/Quantum-Clock-Entropy-Limits/blob/6db674c6316f5893a6dc373872e0604c9ec578e1/science/signed_restart_frontier.md) derives the optimal qubit comparator and gives the gain region as the affinity, restart rate and loop phase vary.
+These moments give $j=0.056081515159$ and $D_3=0.536656141115$, in agreement with the tilted generator. The best qubit with the same rate and resource budgets is resonant with coupling $0.850516065172$ and $D_2=0.565239184927$. The signed precisions are $0.104501767263$ and $0.099217316589$, a **5.326% gain** for the qutrit. The [companion proof](https://github.com/GoGoKo699/Quantum-Clock-Entropy-Limits/blob/e55bc0279a0233fdc33595e3c54c602ac567e135/science/signed_restart_frontier.md) derives the optimal qubit comparator and gives the gain region as the affinity, restart rate and loop phase vary.
 
 The comparison uses the signed current and the best matched-rate coherent qubit. The [classical ladder optimum](classical_optimum.md) is a different optimization for unsigned ticks that all reset to the same source.
 

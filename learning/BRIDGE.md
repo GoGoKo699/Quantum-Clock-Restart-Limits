@@ -87,7 +87,7 @@ Thus the trace lost from the no-tick state is exactly the probability of an obse
 The clock model imposes
 
 ```math
-\inf_{c\in\mathbb R}\|H-cI\|\le\Gamma,
+\inf_{c\in\mathbb R}\lVert H-cI\rVert\le\Gamma,
 \qquad
 K+\sum_bL_b^\dagger L_b\le\Gamma I.
 ```

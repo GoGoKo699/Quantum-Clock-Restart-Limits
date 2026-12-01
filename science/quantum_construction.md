@@ -12,7 +12,7 @@ Fix a strength $`\Gamma\gt 0`$. For every fixed $`\epsilon\in(0,1)`$, there is a
 
 ```math
 \begin{aligned}
-\min_{c\in\mathbb R}\|H_d-cI\|&\lt \frac{\Gamma}{4},\\
+\min_{c\in\mathbb R}\lVert H_d-cI\rVert&\lt \frac{\Gamma}{4},\\
 Q_d:=\sum_k J_{d,k}^{\dagger}J_{d,k}&\leq\Gamma I,\\
 \frac{2\pi}{3}\frac d\Gamma
 \leq\mu_{0,d}&\leq8\pi\frac d\Gamma,\\
@@ -230,7 +230,7 @@ J_{d,k}=\sqrt{\lambda_d}\,J_{d,k}^{(0)}.
 The physical period is now $`T_d=4\pi d/\Gamma`$. Uniform rescaling preserves precision and multiplies all waiting times by $`1/\lambda_d`$. It gives
 
 ```math
-\min_c\|H_d-cI\|
+\min_c\lVert H_d-cI\rVert
 =\lambda_d\pi(d-1)\lt \frac\Gamma4.
 ```
 
@@ -238,7 +238,7 @@ For the total tick effect,
 
 ```math
 \begin{aligned}
-\|Q_d\|
+\lVert Q_d\rVert
 &\leq\lambda_d4\pi\delta\nu_dC_0\\
 &=\Gamma\,
 \frac{\log(\pi d^{4a})}{2\pi\kappa}
