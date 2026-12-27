@@ -4,7 +4,7 @@
 
 A finite phase-clock example exhibits the separation without invoking the large dimension threshold of the [quasiideal proof](quantum_construction.md). At $`\Gamma=1`$ and $`R=2000`$, the specified 32-dimensional clock has numerical precision $`64.438854`$, while the exact optimum over all admissible finite CTMC clocks is $`38.740562`$. Its elapsed-time diffusion is also below the all-CTMC lower bound.
 
-These are numerical witnesses for explicitly specified finite generators. The asymptotic exponent is established separately. The finite examples are neither optimality claims for quantum clocks nor formal interval certificates.
+These are numerical witnesses for explicitly specified finite generators. The [asymptotic order laws](weighted_clock.md) use a different family. The finite examples are neither optimality claims for quantum clocks nor formal interval certificates.
 
 ## 1. An explicit device at unit strength
 

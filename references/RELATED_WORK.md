@@ -1,12 +1,12 @@
 # Relationship to prior work
 
-[References](REFERENCES.md) · [Model](../science/model.md) · [Classical optimum](../science/classical_optimum.md) · [Quantum construction](../science/quantum_construction.md)
+[References](REFERENCES.md) · [Model](../science/model.md) · [Classical optimum](../science/classical_optimum.md) · [Translating clock](../science/weighted_clock.md)
 
 ## The question resolved here
 
 The clock is autonomous and time homogeneous. It produces genuine ticks, each of which restores the complete clockwork to one fixed state. Independent unobserved Poisson faults restore that same state at rate $`\gamma`$ without producing a tick. Every persistent internal register is included in this reset. A passive external tick counter is exempt: it only records the output and supplies no feedback to the clock. Native classical exit activity, and the quantum Hamiltonian and total native jump effect, obey the explicit strength budget at scale $`\Gamma`$. The comparison concerns renewal precision $`\mathcal P=\mu^2/\mathrm{Var}T`$ and $`R=\Gamma/\gamma`$.
 
-The [classical theorem](../science/classical_optimum.md) optimizes over all finite-state continuous-time Markov chains in this class: a rate-$`\Gamma`$ Erlang ladder is globally optimal, with an exact integer optimization and weak-fault precision $`\mathcal P_{\rm C}^{\star}\sim(\sqrt3/2)\sqrt R`$. The [quantum result](../science/quantum_construction.md) establishes optimal logarithmic exponent $`2/3`$ as $`R\to\infty`$. It does not establish a sharp quantum constant or a constant-factor $`\Theta(R^{2/3})`$ law.
+The [classical theorem](../science/classical_optimum.md) optimizes over all finite-state continuous-time Markov chains in this class: a rate-$`\Gamma`$ Erlang ladder is globally optimal, with an exact integer optimization and weak-fault precision $`\mathcal P_{\rm C}^{\star}\sim(\sqrt3/2)\sqrt R`$. The [weighted translation theorem](../science/weighted_clock.md) gives quantum precision of order $`\min\{d^2,R^{2/3}\}`$ for dimension at most $`d`$ and $`R\ge1`$. The same construction attains optimal calibrated diffusion in order. The [onset argument](../science/onset_gap.md) separates both leading constants from their relaxed values. The exact constants for quantum clocks remain open.
 
 The contribution is the optimized complete-restart robustness comparison under these budgets. Ideal coherent clocks, restart renewal theory and the noiseless accuracy-resolution advantage are antecedents.
 
@@ -20,7 +20,13 @@ The contribution is the optimized complete-restart robustness comparison under t
 
 ## Ideal quantum clocks and the rate account
 
-[Woods et al.](REFERENCES.md#woods2022) establish the dimensional advantage of coherent clocks and construct quasiideal reset clocks with accuracy arbitrarily close to quadratic in dimension. That clean construction supplies quantum achievability here. The [resource transfer](../science/quantum_construction.md) checks its Hamiltonian bandwidth, the summed effect of all tick channels and the actual mean before adding faults. This repository does not claim a new ideal-clock accuracy theorem.
+[Woods et al.](REFERENCES.md#woods2022) establish the dimensional advantage of coherent clocks and construct quasiideal reset clocks with accuracy arbitrarily close to quadratic in dimension. Their Theorem 2, Eq. (36), allows any fixed positive exponent loss. The [quasiideal transfer](../science/quantum_construction.md) checks the bandwidth, total effect and mean of that family. Its dimension threshold depends on the loss parameter, so setting the parameter to zero would be unwarranted.
+
+The [weighted clock](../science/weighted_clock.md) instead makes translation exact in a finite function space and puts the attenuation in its inner product. A translation norm estimate bounds the physical Hamiltonian, and the full-lap survival bound controls the second moment. Together these give a clean precision of order $`d^2`$ at a period of order $`d/\Gamma`$ under both strength bounds.
+
+[Yang and Renner](REFERENCES.md#yang2020) give a quadratic dimension ceiling for autonomous time signals. Our [direct density argument](../science/weighted_clock.md#a-bound-on-every-first-tick-density) exploits time homogeneity and positivity in the present continuous-time model. The size ceiling alone leaves open how much of it can be used before hidden resets dominate.
+
+[Olamaei et al.](REFERENCES.md#olamaei2026) derive a classical finite-memory bound and use numerical optimization to exhibit quantum improvements in counting processes. Our analytical family addresses all sufficiently large dimensions with fixed strength, and the restart law takes account of independent silent returns to the initial state.
 
 [Meier et al.](REFERENCES.md#meier2023) prove the fundamental accuracy-resolution relation for memoryless elementary tick generation. Their bounded-rate variance limitation is the physical antecedent of the [bounded-hazard proof](../science/restart_and_hazard.md). The extra step here is the complete-restart fluctuation floor and optimization against native dynamics, including the exact classical result.
 

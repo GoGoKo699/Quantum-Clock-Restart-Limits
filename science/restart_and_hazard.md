@@ -185,7 +185,7 @@ b_*=p\left(\tau+\frac1{\Gamma+\gamma}\right).
 
 Substitution into (R3) gives (R6). ∎
 
-This theorem bounds a larger class than finite autonomous quantum clocks: it allows an exactly deterministic waiting segment followed by an exponential trigger. It is a sharp upper bound for the physical clock class, but does not establish physical attainability of its constant.
+This theorem bounds a larger class than finite autonomous quantum clocks: it allows an exactly deterministic waiting segment followed by an exponential trigger. It is sharp for the relaxed hazard class. A [slope bound](onset_gap.md) gives a strictly stronger inequality for bounded physical clocks when the delay is sufficiently long.
 
 ## Unique optimum of the relaxed precision envelope
 
@@ -251,7 +251,7 @@ P_{\rm hazard}(r)
 \end{aligned}
 ```
 
-The finite-quantum construction establishes the same logarithmic exponent, not this asymptotic constant. Its source transfer is developed in the [quantum construction](quantum_construction.md). The stricter [classical rate budget](classical_optimum.md) supplies a different, square-root precision optimum: a tick-hazard bound alone would allow arbitrarily fast hidden classical stages and would not establish that separation.
+The [translating clock](weighted_clock.md) attains this order, while the [onset bound](onset_gap.md) rules out the relaxed constant even asymptotically. The stricter [classical rate budget](classical_optimum.md) supplies a different, square-root precision optimum: a tick-hazard bound alone would allow arbitrarily fast hidden classical stages and would not establish that separation.
 
 ## The inherited accuracy-resolution bound
 

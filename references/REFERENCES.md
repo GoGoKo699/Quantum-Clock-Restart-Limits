@@ -70,6 +70,18 @@ Ruge Lin, **Quantum Clock Entropy Limits**, scientific repository, inspected rev
 
 This related project concerns a signed current through one counted forward/reverse reset pair and its rate-ratio affinity. Its model and observable differ from unobserved complete-restart faults and unsigned renewal ticks.
 
+## yang2020
+
+Yuxiang Yang and Renato Renner, **Ultimate limit on time signal generation**, [arXiv:2004.07857](https://arxiv.org/abs/2004.07857) (2020).
+
+Theorem 1 bounds the sharpness of an autonomous time signal in terms of its generator dimension. The [density argument](../science/weighted_clock.md#a-bound-on-every-first-tick-density) gives a direct derivation for the clock class studied here.
+
+## olamaei2026
+
+Bita Olamaei, Florian Meier, Costantino Budroni, Pharnam Bakhshinezhad and Giuseppe Vitagliano, **Least Variable Quantum Counting Processes**, [arXiv:2608.26240](https://arxiv.org/abs/2608.26240) (2026).
+
+This work compares classical and quantum waiting-time variability at finite memory and connects discrete-time counting to continuous-time clocks.
+
 ## Reading the comparisons
 
 The [related-work account](RELATED_WORK.md) identifies the inherited components, the different operational assumptions and the contribution established here. This bibliography is a scoped comparison corpus, rather than an exhaustive priority claim.
