@@ -1,6 +1,6 @@
 # Accuracy of an elapsed-time estimate
 
-Higher tick regularity can be obtained by increasing the mean tick period, so precision alone does not answer how well a clock estimates elapsed time. In the complete-reset model, a calibrated tick count gives an operational answer that includes every unsuccessful attempt and every unobserved reset. The quantum advantage survives this accounting, with a one-third logarithmic exponent for timing diffusion rather than the two-thirds exponent for per-tick precision.
+Higher tick regularity can be obtained by increasing the mean tick period, so precision alone does not answer how well a clock estimates elapsed time. In the complete-reset model, a calibrated tick count gives an operational answer that includes every unsuccessful attempt and every unobserved reset. With weak faults, the best quantum timing diffusion is of order $`R^{-1/3}/\Gamma`$ when the internal dimension can grow.
 
 ## Calibrated count readout
 
@@ -130,57 +130,50 @@ x_D&\sim(3/2)^{1/3}r^{2/3},\\
 
 The timing optimizer differs from the precision optimizer $`x_P\sim6^{1/3}r^{2/3}`$. Maximizing $`P`$ and minimizing $`\mathcal D`$ are different tasks, even though their optimal periods have the same power of $`R`$.
 
-## Quantum timing exponent under the full strength budget
+## Quantum timing under the full strength budget
 
-Fix $`\Gamma>0`$ and write $`\mathcal D_Q^*(R)`$ for the infimum of (T2) over the finite autonomous quantum clock class in the [model](model.md), with $`\gamma=\Gamma/R`$. Both the centered Hamiltonian norm and the total intrinsic jump effect obey that model's global strength bounds. The [quasiideal source transfer](quantum_construction.md) supplies, for every fixed $`0\lt\epsilon\lt 1`$ and all sufficiently large dimensions $`d`$,
+Let $`\mathcal D_{\rm Q}^*(d,R)`$ denote the infimum of (T2) over clocks of dimension at most $`d`$ in the [model](model.md). The [weighted translation construction](weighted_clock.md) with $`2L+1`$ levels gives a clean period and relative variance satisfying
 
 ```math
 \begin{aligned}
-\mu_0&=\Theta_\epsilon(d/\Gamma),\\
-c_0&=\frac{\mathrm{Var}X}{\mu_0^2}
-\le C_\epsilon d^{-2+\epsilon}.
+\Gamma\mu_0&=\Theta(L),\\
+c_0&=\mathrm{Var}X/\mu_0^2=O(L^{-2}).
 \qquad\text{(T9)}
 \end{aligned}
 ```
 
-The constants and dimension threshold may depend on $`\epsilon`$. They do not depend on $`R`$ once $`\epsilon`$ is fixed. This is an inherited clean-clock construction whose strength and mean bounds must both be retained; a dimension-only precision claim would not suffice.
-
-For $`z=\gamma\mu_0\to0`$, the second-moment transfer and mean control give
+For $`z=\gamma\mu_0\le1/4`$ and $`c_0\le1`$, [Lemma R2](restart_and_hazard.md#stability-using-only-the-first-two-intrinsic-moments) controls the mean as well as the relative variance. Thus
 
 ```math
 \begin{aligned}
-\mathcal D
-&=\mu\,\mathrm{CV}(T)^2\\
-&\le\frac{\mu_0}{1-z}(c_0+40z)\\
-&\le\frac{C_\epsilon'}\Gamma
-\left[d^{-1+\epsilon}+\frac{d^2}{R}\right].
+\Gamma\mathcal D
+&\le\frac{\Gamma\mu_0}{1-z}(c_0+40z)\\
+&=O\left(\frac1L+\frac{L^2}{R}\right).
 \qquad\text{(T10)}
 \end{aligned}
 ```
 
-Choose an integer $`d`$ of order $`R^{1/(3-\epsilon)}`$. Then $`z\to0`$ and
+Choose $`L`$ of order $`\min\{d,R^{1/3}\}`$ with $`2L+1\le d`$ when this minimum grows. Both smallness conditions then hold, and a one-state Poisson clock covers bounded values of the minimum. For the converse, the [density bound](weighted_clock.md#a-bound-on-every-first-tick-density) gives $`P=O(d^2)`$ and the variance floor gives $`\Gamma\mathcal D\ge1/\sqrt P`$. Combining these bounds with (T7)–(T8), for all $`R\ge1`$,
 
 ```math
 \begin{aligned}
-\mathcal D_Q^*(R)
-&\le\frac{C_\epsilon''}\Gamma
-R^{-(1-\epsilon)/(3-\epsilon)}.
+\Gamma\mathcal D_{\rm Q}^*(d,R)
+&=\Theta\bigl(\max\{1/d,R^{-1/3}\}\bigr).
 \qquad\text{(T11)}
 \end{aligned}
 ```
 
-The universal relaxed bound (T8) gives the matching lower exponent. Thus
+In particular, if designs of arbitrary finite size are allowed,
 
 ```math
 \begin{aligned}
-\lim_{R\to\infty}
-\frac{\ln[\Gamma\mathcal D_Q^*(R)]}{\ln R}
-&=-\frac13.
+\Gamma\mathcal D_{\rm Q}^*(R)
+&=\Theta(R^{-1/3}).
 \qquad\text{(T12)}
 \end{aligned}
 ```
 
-Equivalently, $`\Gamma\mathcal D_Q^*(R)=R^{-1/3+o(1)}`$ in this logarithmic sense. The results do not establish an exact $`\Theta(R^{-1/3})`$ law or the relaxed constant in (T8) for finite quantum clocks.
+The [onset bound](onset_gap.md#consequences-at-weak-noise) gives a strictly larger lower constant than (T8) at weak noise. The optimal quantum constant is unknown.
 
 ## Classical timing benchmark
 
@@ -228,11 +221,11 @@ Combining (T12) and (T14),
 \end{aligned}
 ```
 
-The quantum improvement therefore persists when every waiting interval is charged. Its source is a smaller timing diffusion at the matched native strength and imposed complete-reset rate.
+In fact the ratio has order $`R^{1/3}`$. The quantum improvement persists when every waiting interval is charged. Its source is a smaller timing diffusion at the matched native strength and imposed complete-reset rate.
 
 ## Limits, initialization and attribution
 
-The observation-time limit in (T2) is taken first, for each fixed clock design and fixed $`R`$. Equations (T12) and (T15) then take $`R\to\infty`$, permitting the chosen finite dimension to grow. For the construction, $`\epsilon`$ is fixed while its large-$`R`$ bound is proved; the exponent approaches one third because that fixed $`\epsilon`$ may be chosen arbitrarily small. These statements do not exchange the observation-time, dimension and small-noise limits without control.
+The observation-time limit in (T2) is taken first, for each fixed clock design and fixed $`R`$. Equations (T12) and (T15) then take $`R\to\infty`$, permitting the chosen finite dimension to grow. The [translating clock](weighted_clock.md) meets the order bounds with a single choice of absorber profile and strength scale across all dimensions.
 
 At time zero the model supplies the specified reset state, so the first observed interval has the same distribution as subsequent intervals. A one-time preparation delay with finite second moment contributes only a startup term to long-time diffusion when it is included in elapsed time. It can matter at a finite horizon. The mathematical reset interface does not claim zero thermodynamic or fabrication cost for preparing its coherent state, and the result supplies no uniform short-time error guarantee.
 

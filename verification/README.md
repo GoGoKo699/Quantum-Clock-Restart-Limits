@@ -52,9 +52,19 @@ The [finite example](../science/finite_example.md) specifies static devices of d
 
 The dimension 32 example also beats the universal classical timing-diffusion floor. A baseline-absorber sensitivity test includes a negative case where that device loses its precision advantage. The saved JSON records solver residuals, normalization identities, comparators and the full tested parameters. These computations are floating-point witnesses, not formal interval certificates, and are separate from the asymptotic source-transfer proof.
 
+## Weighted translation
+
+    python verification/check_weighted_clock.py
+
+The [weighted construction](../science/weighted_clock.md) has two useful descriptions. For seven clock dimensions from 17 through 257, the program builds the physical matrices from a weighted Fourier Gram matrix, then solves the no-tick Lyapunov equations. A separate calculation integrates the survival law in time piece by piece, sums all later laps geometrically and averages over the initial packet using a different quadrature order. Both calculations include the full second moment.
+
+For example, the 65-level case has auxiliary clean mean 8.28913623 and variance 0.35334764. Dropping the weighted change of coordinates predicts mean 2.823649. The negative control must disagree because the resulting constant hazard has lost the absorber’s time selectivity.
+
+For the noisy examples the program divides both physical matrices by eight, checking each pair of norms directly at unit strength, and sets the strength ratio to the cube of twice the circumference. Eight is a finite test scale. The uniform proof uses a separate analytical bound. The checks include the first-tick dimension constraint and the onset gap at the actual mean. For 17 and 25 levels the full noisy density-matrix evolution checks the renewal calculation independently. The reported precision and diffusion columns are divided by the two predicted powers of the strength ratio.
+
 ## Reading the results
 
-The exact classical optimizer and delayed-exponential hazard envelope have different domains. A sharp hazard constant is a relaxed waiting-law optimum, and is not claimed to be realized by a finite autonomous quantum clock. The quantum logarithmic exponent uses the source-normalized analytical construction; finite diagnostics do not replace that source transfer.
+The exact classical optimizer and delayed-exponential hazard envelope have different domains. The [physical onset bound](../science/onset_gap.md) excludes the relaxed constants at weak noise. The uniform order laws rely on the analytical translation and tail bounds. The calculations illustrate finite examples and test the assumptions behind them.
 
 All actual waiting times include failed attempts and hidden resets. The elapsed-time statement takes the long observation-time limit at a fixed device before optimizing its size and noise ratio. No generic finite-horizon guarantee follows from a passing numerical suite.
 
@@ -72,4 +82,4 @@ node verification/hosted_math/capture_hosted_math.cjs \
   --output /absolute/new-empty-capture-directory
 ```
 
-Dependencies may be installed outside the checkout and located with `NODE_PATH`. The saved report binds the source hashes, MathML comparisons, runtime and screenshots. The headline contract adds explicit expected text for six principal expressions; update its expression hashes after a deliberate change to those formulas. An automated pass checks structure and selected geometry, not scientific truth or a complete visual review. Inspect the screenshots as well. GitHub Actions artifacts expire; they are reproducible verification outputs rather than permanent scientific data.
+Dependencies may be installed outside the checkout and located with `NODE_PATH`. The saved report binds the source hashes, MathML comparisons, runtime and screenshots. The headline contract adds explicit expected text for eight principal expressions. Update its expression hashes after a deliberate change to those formulas. An automated pass checks structure and selected geometry, not scientific truth or a complete visual review. Inspect the screenshots as well. GitHub Actions artifacts expire; they are reproducible verification outputs rather than permanent scientific data.

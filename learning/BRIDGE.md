@@ -6,12 +6,12 @@ An emitted event can mark a clock tick. An internal event can also erase the clo
 
 ## The single educational anchor
 
-Howard M. Wiseman and Gerard J. Milburn, **Quantum Measurement and Control** (Cambridge University Press, 2010), is the educational anchor. [Publisher page](https://www.cambridge.org/core/books/quantum-measurement-and-control/F78F445CD9AF00B10593405E9BAC6B9F) · [Book DOI](https://doi.org/10.1017/CBO9780511813948).
+Howard M. Wiseman and Gerard J. Milburn, **Quantum Measurement and Control** (Cambridge University Press, 2010), is the educational anchor. The [first edition](https://assets.cambridge.org/97805218/04424/frontmatter/9780521804424_frontmatter.pdf) identifies the 2010 publication. [Publisher page](https://www.cambridge.org/core/books/quantum-measurement-and-control/F78F445CD9AF00B10593405E9BAC6B9F) · [Book DOI](https://doi.org/10.1017/CBO9780511813948).
 
 | Source location | Foundation used here | Continue in this project |
 |---|---|---|
-| Chapter 3, “Open quantum systems,” pp. 97–147 | Reduced open-system dynamics and the Lindblad description | [Clock model and strength budgets](../science/model.md#quantum-clock-class) |
-| Chapter 4, “Quantum trajectories,” pp. 148–215 | Conditioning on an observed record, quantum jumps, and averaging inaccessible outcomes | [Restart and hazard bounds](../science/restart_and_hazard.md) |
+| Chapter 3, “Open quantum systems,” pp. 97–147, especially §3.6 | Reduced open-system dynamics and the Lindblad description | [Clock model and strength budgets](../science/model.md#quantum-clock-class) |
+| [Chapter 4, “Quantum trajectories,” pp. 148–215](https://doi.org/10.1017/CBO9780511813948.005), especially §§4.2–4.3 | Conditioning on an observed record, quantum jumps, and averaging inaccessible outcomes | [Restart and hazard bounds](../science/restart_and_hazard.md) |
 
 These chapter routes locate the textbook foundations; reading the entire book first is unnecessary. The equations and clock-specific steps below are supplied locally, with links to their proofs.
 
@@ -36,7 +36,7 @@ Every genuine tick prepares one fixed state $`\rho_0`$, independently of the inc
 \mathcal J(\rho)=\rho_0\mathrm{tr}(K\rho),\qquad K\ge0.
 ```
 
-Here $`K`$ is an operator giving the tick intensity: over a short interval $`dt`$, the tick probability is $`\mathrm{tr}(K\rho)dt`$ to first order. It is not a tick count. Several microscopic tick channels may realize this map; only their common observed tick is retained. For Kraus operators $`J_a`$ of $`\mathcal J`$, $`\sum_aJ_a^\dagger J_a=K`$.
+Here $`K`$ is an operator giving the tick intensity: over a short interval $`dt`$, the tick probability is $`\mathrm{tr}(K\rho)dt`$ to first order. It is not a tick count. Several microscopic tick channels may realize this map; only their common observed tick is retained. For Kraus operators $`J_a`$ of $`\mathcal J`$, $`\sum_{a} J_a^\dagger J_a=K`$.
 
 The nominal, trace-preserving clock generator is
 
@@ -142,14 +142,20 @@ For a classical finite-state Markov clock, uniformization converts the nominal f
 P_{\rm C}^*(R)\sim\frac{\sqrt{3R}}2.
 ```
 
-For quantum achievability, the [quasiideal construction](../science/quantum_construction.md) is inherited from [Woods et al.](../references/REFERENCES.md#woods2022), a primary research dependency rather than a second educational anchor. The project checks its total native strength and mean before applying the restart estimate. Nearly quadratic clean precision and growing fault exposure produce
+For a clean quantum clock with all nominal jumps registered as ticks, the state on a no-tick trajectory can stay pure. Section 4.2 of the anchor supplies the jump picture. Write $`B=-iH-K/2`$ for the generator of the unnormalized amplitude. Its squared norm decreases at the tick rate.
+
+The [translating packet](../science/weighted_clock.md#exact-translation-in-finite-dimension) uses this observation in reverse. Start with a generator that moves the packet exactly. Its Hermitian part must be negative, because the norm can only decrease. Read off the physical matrices using
 
 ```math
-\lim_{R\to\infty}
-\frac{\log P_{\rm Q}^*(R)}{\log R}=\frac23.
+K=-(B+B^\dagger),\qquad
+H=\frac i2(B-B^\dagger).
 ```
 
-The upper bound comes from the [restart-and-hazard envelope](../science/restart_and_hazard.md), a relaxation that also allows an ideal deterministic delay. The finite quantum clocks attain its logarithmic exponent; a sharp quantum prefactor or constant-factor matching law is not established.
+Try the same translation in a flat inner product. The derivative is then skew-adjoint and a constant attenuation rate gives an exponential waiting time. In a weighted inner product the derivative contributes to the attenuation too. Integrating by parts recovers a rate concentrated in a particular region of the circle. This provides the time selectivity using fixed matrices alone.
+
+A packet that misses that region could wait another entire lap. The [tail calculation](../science/weighted_clock.md#the-packet-and-the-cost-of-a-missed-lap) shows how the design makes such misses rare enough to keep the variance bounded while the mean grows linearly with dimension. After adding the resets of Section 3 above, the clean amplitude alone no longer describes the observed record. Apply the renewal estimate from the [restart proof](../science/restart_and_hazard.md#stability-using-only-the-first-two-intrinsic-moments) instead.
+
+Finally consider the ideal relaxed density. It jumps abruptly from zero to full strength at a chosen delay. An autonomous generator with both strength bounds can only change the tick density at a bounded rate. The [onset gap](../science/onset_gap.md) turns the missing jump into a positive cost in variance. This explains how the clock can reach the optimal order without reaching the ideal prefactor.
 
 ## 9. Include the time between the ticks
 
@@ -170,6 +176,6 @@ With paired jumps, a forward tick and a hidden fault both land in the same state
 
 ## What the bridge establishes
 
-The anchor supplies the open-system and record-conditioning foundations. Standard restart theory supplies the renewal identities, and existing clock research supplies the clean coherent construction and accuracy-resolution antecedents. This project supplies the specified hidden-reset resource model, the sharp relaxed envelope, the exact classical optimization, the bounded-strength quantum transfer and their timekeeping consequences. [Related work](../references/RELATED_WORK.md) gives the detailed attribution.
+The anchor supplies the open-system and record-conditioning foundations. Standard restart theory supplies the renewal identities, and existing clock research supplies the quasiideal clock and accuracy-resolution antecedents. This project supplies the specified hidden-reset resource model, the sharp relaxed envelope, the exact classical optimization, a finite translating clock, a dimension bound from the first-tick density and the gap from the relaxed constants. [Related work](../references/RELATED_WORK.md) gives the detailed attribution.
 
 The [thirty milestones](MILESTONES.md) organize this route from individual events to the full comparison. Keep the scope of the main unsigned comparison visible: all internal memory is reset, faults are unobserved, ticks are unsigned, native strengths are globally bounded, and the classical comparator is an autonomous finite-state Markov jump clock. Local decoherence, surviving feedback memory, arbitrary classical oscillators and microscopic thermodynamic reset costs are separate questions.

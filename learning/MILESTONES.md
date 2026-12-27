@@ -143,10 +143,10 @@ The allocation is **12 background/preliminaries milestones and 18 narrative/inno
 ### M17 — Optimize the universal precision ceiling
 
 - **Central question:** What clock period best balances intrinsic rate limitation against erased progress?
-- **Understanding target:** Explain why the scalar hazard-envelope optimizer is unique and how its weak-fault balance produces a two-thirds precision ceiling. Identify its sharp constant as a relaxed-law constant rather than a proved finite-quantum optimum.
+- **Understanding target:** Explain why the scalar hazard-envelope optimizer is unique and how its weak-fault balance produces a two-thirds precision ceiling. Use the density slope to explain the strictly positive variance gap at a long delay.
 - **Dependencies and story role:** M10 and M16. Joins fixed-mean local bounds into the global converse over every admissible quantum design.
 - **Conceptual connection:** Increasing the mean period initially concentrates the tick, but eventually increases exposure to faults; the global optimum lies between these tendencies.
-- **Source pointers:** Anchor, Chapters 3–4, for the dynamical setup. Project: [Unique optimum of the relaxed precision envelope](../science/restart_and_hazard.md#unique-optimum-of-the-relaxed-precision-envelope). The optimization and asymptotic comparison are project derivations.
+- **Source pointers:** Anchor, Chapters 3–4, for the dynamical setup. Project: [Unique optimum of the relaxed precision envelope](../science/restart_and_hazard.md#unique-optimum-of-the-relaxed-precision-envelope). Check the [gradual onset argument](../science/onset_gap.md#the-cost-of-a-gradual-onset) against that optimization.
 
 ### M18 — Uniformize every classical network
 
@@ -172,45 +172,45 @@ The allocation is **12 background/preliminaries milestones and 18 narrative/inno
 - **Conceptual connection:** The theorem justifies the ladder comparator through optimization over arbitrary finite topology and dimension, rather than assuming it as a restricted baseline.
 - **Source pointers:** Anchor, Chapter 3, for Markov dynamics. Project: [Why a pure Erlang clock is globally optimal](../science/classical_optimum.md#why-a-pure-erlang-clock-is-globally-optimal) and [Locating the optimizer and controlling all scales](../science/classical_optimum.md#locating-the-optimizer-and-controlling-all-scales).
 
-### M21 — Import the clean coherent clock faithfully
+### M21 — Turn translation into a physical clock
 
-- **Central question:** Which quantum ingredient is inherited, and what physical mechanism makes it useful?
-- **Understanding target:** Describe a coherent phase wavepacket, a static absorption profile and tick-reset operators. Attribute the near-quadratic clean dimensional accuracy to the quasiideal construction without treating it as an already proved noisy-strength advantage.
-- **Dependencies and story role:** M03–M06 and M12. Begins the achievability route with its actual scientific antecedent.
-- **Conceptual connection:** Coherent propagation suppresses intrinsic timing spread; restart robustness still requires a separate rate, mean and noise analysis.
-- **Source pointers:** Anchor, Chapters 3–4. Project: [The clean-clock resource lemma](../science/quantum_construction.md#1-the-clean-clock-resource-lemma), [What is inherited](../science/quantum_construction.md#what-is-inherited), and [Ideal quantum clocks and the rate account](../references/RELATED_WORK.md#ideal-quantum-clocks-and-the-rate-account).
+- **Central question:** How can a packet travel exactly under a static generator and still produce a localized tick?
+- **Understanding target:** Recover the Hamiltonian and positive tick effect from the generator in the weighted inner product. Explain why the circle describes finitely many amplitudes. Show that a flat inner product instead gives a memoryless tick.
+- **Dependencies and story role:** M03–M06 and M12. Constructs a finite clock from its conditional evolution.
+- **Conceptual connection:** The norm lost along the translated trajectory is precisely the observed tick probability.
+- **Source pointers:** Anchor, §§3.6 and 4.2. Follow [the trajectory bridge](BRIDGE.md#8-follow-the-two-different-optimization-routes) to [exact translation](../science/weighted_clock.md#exact-translation-in-finite-dimension).
 
-### M22 — Rescale the complete quantum generator
+### M22 — Bound both strengths uniformly
 
-- **Central question:** Does the coherent construction obey a fixed native strength when dimension grows?
-- **Understanding target:** Explain the common physical timescale rescaling and check both centered Hamiltonian norm and the summed effect of all tick operators. Retain the factor relating the absorption potential to the full tick effect.
-- **Dependencies and story role:** M03–M04 and M21. Makes the imported mechanism admissible under the same global budget as the converse and classical benchmark.
-- **Conceptual connection:** A dimensional accuracy theorem becomes a resource-accounted clock construction only after every dynamical term is scaled consistently.
-- **Source pointers:** Anchor, Chapters 3–4. Project: [Bounding the sum of all tick effects](../science/quantum_construction.md#3-bounding-the-sum-of-all-tick-effects) and [Choose the physical timescale](../science/quantum_construction.md#choose-the-physical-timescale).
+- **Central question:** Could the change of inner product conceal a growing Hamiltonian?
+- **Understanding target:** Bound the ratio of weights on a short arc. Explain how a smooth Fourier cutoff writes the derivative as a weighted integral of translations. Apply the same rescaling to the Hamiltonian and summed tick effect.
+- **Dependencies and story role:** M03–M04 and M21. Verifies the resource comparison before drawing conclusions from packet motion.
+- **Conceptual connection:** The generator has nonorthogonal eigenvectors, so a bound on its eigenvalues alone leaves the physical operator norm unchecked.
+- **Source pointers:** Anchor, Chapter 3 for the generator. Work through [uniform strength](../science/weighted_clock.md#uniform-strength).
 
-### M23 — Control the actual clean mean, including tails
+### M23 — Account for every missed lap
 
-- **Central question:** Why is a narrow visible tick peak insufficient to establish the mean-period scaling?
-- **Understanding target:** Explain how survival estimates and diverging clean precision control a rare far tail. Distinguish the mean proved from those estimates from an assumed traversal time or a truncated numerical trace.
-- **Dependencies and story role:** M08, M10 and M21–M22. Completes the clean moment information required for a valid fault transfer.
-- **Conceptual connection:** The strength rescaling changes physical time, while moment control ensures that low-probability events do not invalidate the proposed balance.
-- **Source pointers:** Anchor, Chapter 4, for survival and first-tick statistics. Project: [Clean precision and the actual mean](../science/quantum_construction.md#4-clean-precision-and-the-actual-mean).
+- **Central question:** Can a rare missed tick erase the advantage of a narrow wavepacket?
+- **Understanding target:** Use the fourth-power packet to bound the starting displacement. Compute the probability of surviving one full lap. Show that the cost of later laps remains bounded, and explain why a constant miss probability would fail.
+- **Dependencies and story role:** M08, M10 and M21–M22. Establishes clean mean and variance bounds including all tails.
+- **Conceptual connection:** An event of probability proportional to the inverse square of the period can contribute a constant to the variance.
+- **Source pointers:** Anchor, Chapter 4 for survival and first-tick statistics. See [the packet and the cost of a missed lap](../science/weighted_clock.md#the-packet-and-the-cost-of-a-missed-lap).
 
 ### M24 — Transfer clean moments through hidden resets
 
 - **Central question:** How much extra variance can faults introduce without assumptions on intrinsic third moments?
-- **Understanding target:** Explain the two-moment restart stability estimate and its small-exposure conditions. Use the accompanying mean bounds to keep the actual noisy period comparable to the clean one.
+- **Understanding target:** Explain the two-moment restart stability estimate and its small-exposure conditions. Compare the inverse-square clean relative variance with the exposure proportional to the period divided by the average time between faults.
 - **Dependencies and story role:** M14 and M23. Connects the admissible clean family to actual faulty performance.
-- **Conceptual connection:** Exact restart identities and elementary inequalities avoid an uncontrolled expansion in higher moments or an omitted long tail.
-- **Source pointers:** Anchor, Chapter 4, for the renewal interface. Project: [Stability using only the first two intrinsic moments](../science/restart_and_hazard.md#stability-using-only-the-first-two-intrinsic-moments) and [Add the same unobserved restart channel](../science/quantum_construction.md#5-add-the-same-unobserved-restart-channel).
+- **Conceptual connection:** Mean control is essential when converting relative uncertainty into elapsed-time performance.
+- **Source pointers:** Anchor, Chapter 4 for the observed record. See [stability using only two moments](../science/restart_and_hazard.md#stability-using-only-the-first-two-intrinsic-moments) and [adding faults](../science/weighted_clock.md#returning-to-physical-time-and-adding-faults).
 
-### M25 — Match the quantum logarithmic exponent
+### M25 — Locate the dimension crossover
 
-- **Central question:** Which finite dimension balances clean quantum spread against reset exposure?
-- **Understanding target:** Explain the dimension-dependent balance and combine achievability with the universal ceiling. State the optimal two-thirds logarithmic exponent while preserving the fixed exponent-loss parameter, dimension threshold and unresolved subpower factors or sharp constant.
-- **Dependencies and story role:** M17 and M21–M24. Integrates the quantum route into the global classical-versus-quantum precision law.
-- **Conceptual connection:** The inherited coherent advantage changes the optimal dependence on imposed fault strength after all native strengths and the actual mean are charged.
-- **Source pointers:** Anchor, Chapters 3–4, for the static quantum generator and tick trajectories. Project: [Precision after faults](../science/quantum_construction.md#6-precision-after-faults) and [Optimization and limiting order](../science/model.md#optimization-and-limiting-order).
+- **Central question:** When does increasing the number of available levels cease to improve the precision order?
+- **Understanding target:** Derive the pointwise bound on time times tick density from the integrated tick effect. Compare with the inverse-time density of equal mean on an interval. Combine the dimension ceiling with the restart ceiling and match both using the packet.
+- **Dependencies and story role:** M17 and M21–M24. Establishes the precision law with two resources.
+- **Conceptual connection:** Finite dimension limits how sharply a clock can encode the remaining delay. Complete faults separately limit the usefulness of a long delay.
+- **Source pointers:** Anchor, Chapters 3–4 for the conditional semigroup. See [the density argument](../science/weighted_clock.md#a-bound-on-every-first-tick-density) and [the theorem](../science/weighted_clock.md#two-resource-limits).
 
 ### M26 — Read a finite witness against the all-classical optimum
 
@@ -231,15 +231,15 @@ The allocation is **12 background/preliminaries milestones and 18 narrative/inno
 ### M28 — Optimize timing diffusion as a distinct task
 
 - **Central question:** How do the optimal elapsed-time laws differ from the precision laws?
-- **Understanding target:** Explain the separate relaxed period optimizer, the quantum one-third logarithmic diffusion exponent and the classical diffusion benchmark. Recognize the exact equality of both timing optima at fault rate at least the native scale, and distinguish that statement from tick precision.
+- **Understanding target:** Explain the separate relaxed period optimizer, the inverse dependence of quantum diffusion on usable dimension and the classical diffusion benchmark. Recognize the exact equality of both timing optima at fault rate at least the native scale, and distinguish that statement from tick precision.
 - **Dependencies and story role:** M16–M17, M20 and M25–M27. Completes the second operating objective and reconnects it to the finite witness.
 - **Conceptual connection:** Multiplying inverse precision by the actual period changes the optimization; coherent timing gains nevertheless survive all elapsed-time costs under the stated ordered limits.
-- **Source pointers:** Anchor, Chapters 3–4, for the common model. Project: [Sharp relaxed timing envelope](../science/timing_diffusion.md#sharp-relaxed-timing-envelope), [Quantum timing exponent under the full strength budget](../science/timing_diffusion.md#quantum-timing-exponent-under-the-full-strength-budget), [Classical timing benchmark](../science/timing_diffusion.md#classical-timing-benchmark), and [The 32-dimensional witness also improves elapsed-time accuracy](../science/finite_example.md#the-32-dimensional-witness-also-improves-elapsed-time-accuracy).
+- **Source pointers:** Anchor, Chapters 3–4, for the common model. Project: [Sharp relaxed timing envelope](../science/timing_diffusion.md#sharp-relaxed-timing-envelope), [Quantum timing under the full strength budget](../science/timing_diffusion.md#quantum-timing-under-the-full-strength-budget), [Classical timing benchmark](../science/timing_diffusion.md#classical-timing-benchmark), and [The 32-dimensional witness also improves elapsed-time accuracy](../science/finite_example.md#the-32-dimensional-witness-also-improves-elapsed-time-accuracy).
 
 ### M29 — Separate inherited ingredients, new results and finite evidence
 
 - **Central question:** What remains established here after the closest prior results and the limits of numerical checks are made explicit?
-- **Understanding target:** Attribute the clean quasiideal clock, generic restart identities and existing accuracy-resolution or kinetic bounds to their sources. Identify the added sharp fault envelope, exact classical optimization and bounded-strength noisy transfer, while distinguishing analytical quantifiers from sampled verification.
+- **Understanding target:** Attribute the clean quasiideal clock, generic restart identities and existing accuracy-resolution or kinetic bounds to their sources. Identify the added sharp fault envelope, exact classical optimization, weighted construction, dimension tradeoff and strict gap, while distinguishing analytical quantifiers from sampled verification.
 - **Dependencies and story role:** M13–M28. Integrates the proof chain and its evidence into a defensible account of the scientific contribution.
 - **Conceptual connection:** A valid imported component, a new consequence and a successful finite calculation play different logical roles; their connection must preserve each model's events and resources.
 - **Source pointers:** Anchor, Chapters 3–4, as background rather than a research-priority source. Project: [Relationship to prior work](../references/RELATED_WORK.md), especially [Restart theory supplies the framework](../references/RELATED_WORK.md#restart-theory-supplies-the-framework) and [Ideal quantum clocks and the rate account](../references/RELATED_WORK.md#ideal-quantum-clocks-and-the-rate-account); [Reading the results](../verification/README.md#reading-the-results).
@@ -247,7 +247,7 @@ The allocation is **12 background/preliminaries milestones and 18 narrative/inno
 ### M30 — State the complete scoped clock advantage
 
 - **Central question:** What can this result now say about a noisy autonomous clock, and which changed assumptions require a new theorem?
-- **Understanding target:** Give one connected explanation of the exact classical frontier, quantum logarithmic precision exponent, finite witnesses and elapsed-time advantage. Keep complete hidden resets, the passive-counter exception, global strength budgets, variable finite dimension, ordered limits and uncharged microscopic implementation costs attached to the claim. As a boundary exercise, replace unsigned ticks by a pair with opposite rewards and two landing states. Explain why positive ticks still give independent blocks and why each block's full duration and signed reward enter its variance calculation.
+- **Understanding target:** Give one connected explanation of the exact classical frontier, quantum dimension and fault laws, finite witnesses and elapsed-time advantage. Keep complete hidden resets, the passive-counter exception, global strength budgets, variable finite dimension, ordered limits and uncharged microscopic implementation costs attached to the claim. As a boundary exercise, replace unsigned ticks by a pair with opposite rewards and two landing states. Explain why positive ticks still give independent blocks and why each block's full duration and signed reward enter its variance calculation.
 - **Dependencies and story role:** M12, M17, M20 and M25–M29. Synthesizes the narrative phase and the full project from its local mechanism to its global consequence.
 - **Conceptual connection:** Coherent low-spread progress and fault-induced erased progress produce different optimal quantum and stochastic-clock balances; the conclusion belongs to the specified model, not arbitrary classical oscillators or generic decoherence.
 - **Source pointers:** Anchor, Chapters 3–4, through the [bridge](BRIDGE.md). Project: [Scientific account](../science/README.md), [Physical interpretation and limits](../science/model.md#physical-interpretation-and-limits), [Limits, initialization and attribution](../science/timing_diffusion.md#limits-initialization-and-attribution), [Scope of the comparison](../references/RELATED_WORK.md#scope-of-the-comparison), and [signed restart accounting](../science/signed_restart_accounting.md).

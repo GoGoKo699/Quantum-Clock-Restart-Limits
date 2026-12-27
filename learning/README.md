@@ -18,7 +18,7 @@ The settled [milestone map](MILESTONES.md) has two phases. Its order follows the
 | M07–M12 | Hidden complete resets, renewal cycles, performance and the full classical comparator | [Model and limits](../science/model.md#physical-interpretation-and-limits) |
 | M13–M17 | Restart recursion, actual moments and the sharp relaxed hazard envelope | [Restart and hazard bounds](../science/restart_and_hazard.md) |
 | M18–M20 | Uniformization and the exact all-network classical optimum | [Classical proof](../science/classical_optimum.md) |
-| M21–M25 | The inherited coherent clock, bounded resources and transfer through faults | [Quantum construction](../science/quantum_construction.md) |
+| M21–M25 | Finite translation, bounded resources, rare laps and transfer through faults | [Translating clock](../science/weighted_clock.md) |
 | M26–M28 | A finite witness and calibrated elapsed-time performance | [Finite example](../science/finite_example.md) · [Timing diffusion](../science/timing_diffusion.md) |
 | M29–M30 | Attribution, evidence and the complete scoped consequence | [Related work](../references/RELATED_WORK.md) · [Scientific synthesis](../science/README.md) |
 
@@ -64,11 +64,18 @@ Write $`R=\Gamma/\gamma`$. A classical ladder with $`n`$ rate-bounded stages has
 P_{\rm C}^{*}(R)\sim\frac{\sqrt{3R}}2.
 ```
 
-A coherent packet can have less intrinsic relative spreading for a comparable traversal time. The inherited quasiideal construction gives, for every fixed $`0<\varepsilon<1`$, clean relative variance of order at most $`d^{-2+\varepsilon}`$ and mean of order $`d/\Gamma`$, after the full strength bounds are imposed. Balancing this with a restart cost of order $`d/R`$ gives a precision lower bound proportional to $`R^{(2-\varepsilon)/(3-\varepsilon)}`$. A universal converse completes the logarithmic exponent:
+Imagine doubling the distance traveled while holding the packet width fixed. The clean mean period doubles, but its absolute uncertainty remains bounded. Relative variance then falls like the inverse square of the distance. Fault exposure grows in proportion to the distance.
+
+In the [translating clock](../science/weighted_clock.md), a circle of length $`L`$ uses $`2L+1`$ levels. The two contributions to relative variance are bounded in order by $`1/L^2`$ and $`L/R`$. They balance at $`L=R^{1/3}`$. For example, at $`R=10^6`$ the two terms both equal $`10^{-4}`$ for $`L=100`$. These terms describe the scaling. A prediction of the actual precision must also include their constants.
+
+If the clock has room for only $`d`$ levels, the dimension restricts this choice. The [density bound](../science/weighted_clock.md#a-bound-on-every-first-tick-density) makes this restriction universal. Above the crossover the [restart bound](../science/restart_and_hazard.md) takes over. At $`R\ge1`$, put $`m=\min\{d,R^{1/3}\}`$. Then
+
 ```math
-\lim_{R\to\infty}\frac{\log P_{\rm Q}^{*}(R)}{\log R}=\frac23.
+P_{\rm Q}^*(d,R)=\Theta(m^2),\qquad
+\Gamma\mathcal D_{\rm Q}^*(d,R)=\Theta(1/m).
 ```
-The [construction](../science/quantum_construction.md) checks the Hamiltonian and the **sum** of all intrinsic jump effects. Exact constant-factor matching to $`R^{2/3}`$ is not proved. The sharp delayed-exponential waiting law in the [hazard relaxation](../science/restart_and_hazard.md) is not claimed to be exactly attainable by a finite quantum clock.
+
+The [onset argument](../science/onset_gap.md) explains why an ideal delayed exponential gives an overoptimistic leading constant even for arbitrarily large clocks. The physical generator places a limit on the slope of the tick density.
 
 ## From asymptotics to a finite device
 

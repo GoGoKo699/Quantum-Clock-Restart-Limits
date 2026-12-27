@@ -82,7 +82,7 @@ Differentiating at $`s=0`$ yields the standard Poisson-restart identities
 {\gamma^2\phi(\gamma)^2}.
 ```
 
-They remain valid for a defective nominal distribution. Indeed $`0<\phi(\gamma)<1`$ and the exponentially weighted derivatives are finite, even if an unweighted nominal moment diverges. Equivalently, a positive-probability successful attempt and independent restarts give a geometric number of attempts with exponentially controlled durations.
+They remain valid for a defective nominal distribution. Indeed $`0\lt\phi(\gamma)\lt1`$ and the exponentially weighted derivatives are finite, even if an unweighted nominal moment diverges. Equivalently, a positive-probability successful attempt and independent restarts give a geometric number of attempts with exponentially controlled durations.
 
 Uniformize the killed chain at rate $`\Gamma`$. The substochastic transition matrix is $`U=I+Q/\Gamma`$, and absorption is the tick. Self-loops supply the unused portion of the rate budget. If $`K\in\{1,2,\ldots,\infty\}`$ is the absorption-step count, then
 
@@ -118,7 +118,7 @@ g(y)=-\frac{y\log y}{\ell},\qquad
 \ell=-\log q=\log(1+\gamma/\Gamma),\qquad g(0)=0.
 ```
 
-Then $`g(q^j)=jq^j`$ and $`g''(y)=-1/(\ell y)<0`$ for $`y>0`$. Let $`\bar g`$ linearly interpolate these values on each interval $`[q^{j+1},q^j]`$, with $`\bar g(0)=0`$. The chord slopes are decreasing as $`y`$ increases, so $`\bar g`$ is concave. Since $`Y=q^K`$ lies on the interpolation grid,
+Then $`g(q^j)=jq^j`$ and $`g''(y)=-1/(\ell y)\lt0`$ for $`y>0`$. Let $`\bar g`$ linearly interpolate these values on each interval $`[q^{j+1},q^j]`$, with $`\bar g(0)=0`$. The chord slopes are decreasing as $`y`$ increases, so $`\bar g`$ is concave. Since $`Y=q^K`$ lies on the interpolation grid,
 
 ```math
 h=\mathbb E[\bar g(Y)]\leq\bar g(\mathbb E[Y])=\bar g(p).
@@ -173,7 +173,7 @@ bA+1=(n+1)b>0.
 
 The bracket increases strictly with $`p`$. Any interior stationary point is therefore a minimum. The maximum on the interval occurs at $`p=q^n`$ or $`p=q^{n+1}`$, corresponding to a pure Erlang clock. This proves the theorem's integer maximum.
 
-The maximum is attained at a finite $`n`$. The $`n=1`$ clock has precision one, every $`n>1`$ gives a value strictly larger than one, and the expression converges to one as $`n\to\infty`$ for fixed $`q<1`$.
+The maximum is attained at a finite $`n`$. The $`n=1`$ clock has precision one, every $`n>1`$ gives a value strictly larger than one, and the expression converges to one as $`n\to\infty`$ for fixed $`q\lt1`$.
 
 ## Locating the optimizer and controlling all scales
 

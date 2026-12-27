@@ -1,8 +1,8 @@
-# A bounded-strength quantum clock family
+# Rescaling a quasiideal clock
 
 [Model](model.md) · [Restart theorem](restart_and_hazard.md) · [Classical optimum](classical_optimum.md) · [References](../references/REFERENCES.md)
 
-Quantum achievability uses an existing autonomous clock construction. The new step is to place that construction inside the present strength budget and then control its response to unobserved restart faults. No new ideal-clock accuracy theorem is claimed here.
+This page gives an alternative route to the logarithmic exponent. Starting with a quasiideal clock, we impose both strength bounds and transfer its clean accuracy through hidden resets. The [weighted translation construction](weighted_clock.md) proves the stronger uniform order laws independently.
 
 The source is the quasiideal reset clock of [Woods, Silva, Pütz, Stupar and Renner](../references/REFERENCES.md#woods2022). We use its fixed-period asymptotics first and rescale the completed generator afterward. This keeps the Hamiltonian bandwidth, the sum of all tick effects and the mean tick time in the same resource account.
 
@@ -376,6 +376,6 @@ The positive constant $`c_\epsilon`$ and the onset of this bound may depend on $
 }
 ```
 
-The order of the argument matters: fix $`\epsilon\gt 0`$, take the small-fault limit with the specified dimension choice, and then let the fixed exponent loss approach zero. This establishes the optimal logarithmic exponent. It leaves subpower factors and the exact asymptotic constant unresolved, and does not assert $`\mathcal P_{\mathrm q}^{\star}(R)=\Theta(R^{2/3})`$.
+The order of the argument matters: fix $`\epsilon\gt 0`$, take the small-fault limit with the specified dimension choice, and then let the fixed exponent loss approach zero. This argument establishes the optimal logarithmic exponent. The [weighted translation theorem](weighted_clock.md) removes the exponent loss using a different clock. The [onset bound](onset_gap.md) excludes the relaxed constant while leaving the optimal quantum prefactor open.
 
 The [classical optimum](classical_optimum.md) is $`\Theta(R^{1/2})`$ under the same intrinsic rate scale and complete-restart faults. Quantum coherence therefore changes the optimal dependence on fault strength in this model. The inherited clean-clock advantage supplies the construction; the restart theorem and resource transfer establish how that advantage survives the specified faults.

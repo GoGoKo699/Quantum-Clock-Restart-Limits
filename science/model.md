@@ -23,7 +23,7 @@ The internal Hilbert space is finite dimensional. A normal tick is a completely 
 ```math
 \mathcal J(\rho)=\rho_0\mathrm{tr}(K\rho),\qquad K\geq0,
 ```
-where $`\rho_0`$ is the fixed initial state. Choose any Kraus operators $`J_a`$ for this map, so that $`\sum_aJ_a^\dagger J_a=K`$. Several microscopic channels may implement an observed tick. Their unobserved labels are summed; the reset condition is imposed on that summed map, whose normalized output is always $`\rho_0`$.
+where $`\rho_0`$ is the fixed initial state. Choose any Kraus operators $`J_a`$ for this map, so that $`\sum_{a} J_a^\dagger J_a=K`$. Several microscopic channels may implement an observed tick. Their unobserved labels are summed; the reset condition is imposed on that summed map, whose normalized output is always $`\rho_0`$.
 
 The time-independent nominal generator is
 ```math
@@ -91,30 +91,36 @@ R=\frac{\Gamma}{\gamma},\qquad r=R^{-1}.
 ```
 Write $`P_{\rm C}^{*}(R)`$ and $`P_{\rm Q}^{*}(R)`$ for suprema of $`P`$ over the classical and quantum classes above. Dimension and the supplied static generator may vary with $`R`$, but all remain finite at each $`R`$. A common rescaling of time changes $`\Gamma,\gamma,\mu,v`$ consistently and leaves $`R`$ and $`P`$ invariant.
 
-The established precision laws are
-```math
-P_{\rm C}^{*}(R)\sim\frac{\sqrt{3R}}2,\qquad
-\lim_{R\to\infty}\frac{\log P_{\rm Q}^{*}(R)}{\log R}=\frac23.
-```
-The quantum statement fixes the logarithmic exponent. It does not give a sharp prefactor or a constant-factor $`\Theta(R^{2/3})`$ law. It follows from an all-device $`O(R^{2/3})`$ converse and, for every fixed $`0<\varepsilon<1`$, finite quantum clocks with
-```math
-P\geq c_\varepsilon R^{(2-\varepsilon)/(3-\varepsilon)}
-```
-for all sufficiently large $`R`$.
+For elapsed-time diffusion take $`t\to\infty`$ for each fixed device and only then optimize, writing $`\mathcal D_{\rm C}^{*},\mathcal D_{\rm Q}^{*}`$ for the infima. With dimension free to grow, the weak-fault laws as $`R\to\infty`$ are
 
-For elapsed-time diffusion, first take $`t\to\infty`$ for each fixed finite device. Only then take the infimum over designs and the weak-fault limit. With $`\mathcal D_{\rm C}^{*},\mathcal D_{\rm Q}^{*}`$ denoting these infima,
 ```math
-\mathcal D_{\rm C}^{*}=\Theta(\Gamma^{-1}),\qquad
-\Gamma\mathcal D_{\rm Q}^{*}=R^{-1/3+o(1)}.
+\begin{aligned}
+P_{\rm C}^{*}(R)&\sim\frac{\sqrt{3R}}2,&
+P_{\rm Q}^{*}(R)&=\Theta(R^{2/3}),\\
+\Gamma\mathcal D_{\rm C}^{*}(R)&\to1,&
+\Gamma\mathcal D_{\rm Q}^{*}(R)&=\Theta(R^{-1/3}).
+\end{aligned}
 ```
+
+For a dimension cap $`d`$, count the joint Hilbert-space dimension of all clockwork including the controller and ancillas. The passive external counter remains outside the device. The [two-resource theorem](weighted_clock.md#two-resource-limits) gives uniform bounds for all $`R\ge1`$ with $`m_*=\min\{d,R^{1/3}\}`$,
+
+```math
+\begin{aligned}
+P_{\rm Q}^*(d,R)&=\Theta(m_*^2),\\
+\Gamma\mathcal D_{\rm Q}^*(d,R)&=\Theta(1/m_*).
+\end{aligned}
+```
+
+These are order bounds. The [onset argument](onset_gap.md) excludes both relaxed weak-noise prefactors. The exact quantum prefactors remain open.
+
 Startup and calibration can matter at observation times that grow jointly with $`R`$. No uniform finite-horizon guarantee follows from the displayed ordered limit.
 
 ## Physical interpretation and limits
 
-A coherent wavepacket can traverse many distinguishable clock states with much less spreading than a classical jump sequence. Increasing the traversal time improves the nominal clock, but increases exposure to a fault that erases its progress. The optimal noisy clock balances these two effects. The [exact classical optimizer](classical_optimum.md) and [bounded-strength coherent construction](quantum_construction.md) identify different balances.
+A coherent wavepacket can traverse many distinguishable clock states with much less spreading than a classical jump sequence. Increasing the traversal time improves the nominal clock, but increases exposure to a fault that erases its progress. The optimal noisy clock balances these two effects. The [exact classical optimizer](classical_optimum.md) and [bounded-strength coherent construction](weighted_clock.md) identify different balances.
 
 The model is an effective autonomous Lindbladian resource theory. It supplies engineered time-independent tick and reset interfaces and bounds their total rates and the Hamiltonian bandwidth. It does not charge microscopic bath preparation, coherent-reset synthesis, fabrication, geometric locality, description complexity or thermodynamic entropy per reset. The result should not be read as an implementation-efficiency or heat-cost theorem.
 
 Faults erase the entire internal device. Independent local dephasing, partial resets, surviving memories, correlated or observed fault times, signed ticks and clocks with nonrenewal output correlations require separate analysis. These boundaries are part of the claim.
 
-The [related-work account](../references/RELATED_WORK.md) credits the inherited clean quantum construction, restart identities, and precision–resolution and kinetic inequalities, and identifies the distinct noise-optimization result.
+The [related-work account](../references/RELATED_WORK.md) credits the earlier quasiideal construction, restart identities, and precision–resolution and kinetic inequalities, and identifies the distinct noise-optimization result.
