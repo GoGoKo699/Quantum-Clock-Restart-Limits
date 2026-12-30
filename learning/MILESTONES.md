@@ -251,3 +251,6 @@ The allocation is **12 background/preliminaries milestones and 18 narrative/inno
 - **Dependencies and story role:** M12, M17, M20 and M25–M29. Synthesizes the narrative phase and the full project from its local mechanism to its global consequence.
 - **Conceptual connection:** Coherent low-spread progress and fault-induced erased progress produce different optimal quantum and stochastic-clock balances; the conclusion belongs to the specified model, not arbitrary classical oscillators or generic decoherence.
 - **Source pointers:** Anchor, Chapters 3–4, through the [bridge](BRIDGE.md). Project: [Scientific account](../science/README.md), [Physical interpretation and limits](../science/model.md#physical-interpretation-and-limits), [Limits, initialization and attribution](../science/timing_diffusion.md#limits-initialization-and-attribution), [Scope of the comparison](../references/RELATED_WORK.md#scope-of-the-comparison), and [signed restart accounting](../science/signed_restart_accounting.md).
+
+
+**Apply the final milestone.** Check that shape one recovers both Poisson exponents and that simply substituting the mean fault time would miss the change. [Check the argument](../science/renewal-faults.md).
