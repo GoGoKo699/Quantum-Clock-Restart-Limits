@@ -6,6 +6,9 @@ A longer cycle can make ticks more regular, but it also gives a fault more time 
 
 The quantum clock uses a wavepacket that travels to an absorber. In the absence of faults its timing spread stays bounded even as the travel distance grows. The clock needs no external switching or surviving memory.
 
+
+**[How a fault law changes the precision exponent](science/renewal-faults.md)** — With independent Weibull fault times of shape s, optimal quantum and classical tick precisions grow respectively as R^(2s/(s+2)) and R^(s/(s+1)).
+
 ## Principal results
 
 Let $`\Gamma`$ bound intrinsic dynamical strengths and let $`\gamma`$ be the rate of independent, unobserved faults. Every normal tick and every fault restores the same complete internal state. Faults produce no tick and retain no usable memory. Define

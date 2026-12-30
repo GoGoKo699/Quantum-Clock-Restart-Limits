@@ -34,3 +34,6 @@ The quantum advantage therefore persists in an elapsed-time metric as well as in
 The [signed restart extension](signed_restart_accounting.md) combines hidden faults with counted jumps of opposite signs. It tracks net output and all elapsed waiting time, then tests a qutrit against the optimal qubit at a matched net rate.
 
 Use [source comparisons](../references/RELATED_WORK.md) to separate inherited ingredients from the added result. The [verification guide](../verification/README.md) maps the finite checks to the analytical claims they support.
+
+
+**[How a fault law changes the precision exponent](../science/renewal-faults.md)** — With independent Weibull fault times of shape s, optimal quantum and classical tick precisions grow respectively as R^(2s/(s+2)) and R^(s/(s+1)).

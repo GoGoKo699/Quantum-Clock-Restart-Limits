@@ -83,3 +83,6 @@ node verification/hosted_math/capture_hosted_math.cjs \
 ```
 
 Dependencies may be installed outside the checkout and located with `NODE_PATH`. The saved report binds the source hashes, MathML comparisons, runtime and screenshots. The headline contract adds explicit expected text for eight principal expressions. Update its expression hashes after a deliberate change to those formulas. An automated pass checks structure and selected geometry, not scientific truth or a complete visual review. Inspect the screenshots as well. GitHub Actions artifacts expire; they are reproducible verification outputs rather than permanent scientific data.
+
+
+Run [the how a fault law changes the precision exponent check](../verification/check_renewal_faults.py) with `python3 -B verification/check_renewal_faults.py` from the root. The example tests the formulas in [the derivation](../science/renewal-faults.md).

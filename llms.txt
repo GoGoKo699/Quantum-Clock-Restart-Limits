@@ -29,3 +29,6 @@ Preserve these distinctions:
 - The hazard envelope optimizes over a larger class of waiting laws. The exact leading quantum constants remain open.
 - The coherent reset interface is specified at effective-generator level. No microscopic thermodynamic or fabrication efficiency is claimed.
 - Clock dimension can grow only after each finite-device time limit is defined. No uniform finite-horizon claim.
+
+
+**[How a fault law changes the precision exponent](science/renewal-faults.md)** — With independent Weibull fault times of shape s, optimal quantum and classical tick precisions grow respectively as R^(2s/(s+2)) and R^(s/(s+1)).
