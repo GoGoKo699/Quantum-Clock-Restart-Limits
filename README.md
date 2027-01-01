@@ -73,6 +73,12 @@ The quantum construction represents a translating packet in a finite Fourier bas
 
 The earlier [quasiideal construction](science/quantum_construction.md) of Woods et al. gives the logarithmic exponent after strength rescaling. [Related work](references/RELATED_WORK.md) explains the extra steps behind the uniform bounds.
 
+## How do clocks behave when early faults are strongly suppressed?
+
+If the restart distribution satisfies Pr(F≤t)=exp(−(γt)^(−s)), optimal quantum precision has order R²/(ln R)^(2/s) and classical precision has order R/(ln R)^(1/s).
+
+[Derivation](science/protected-start.md) · [Worked connection](learning/README.md) · [Finite check](verification/check_protected_start.py)
+
 ## Reading routes
 
 | Goal | Start here |

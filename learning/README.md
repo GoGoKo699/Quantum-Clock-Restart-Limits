@@ -84,3 +84,9 @@ At $`\Gamma=1`$ and $`R=2000`$, the specified 32-level quantum clock has precisi
 All internal clockwork, ancillas and autonomous controls are erased by faults. Only the passive tick counter retains an output record, without feedback. The comparison covers arbitrary finite autonomous classical Markov clocks with bounded total nominal event rate; deterministic continuous-phase classical oscillators lie outside that class. Microscopic reset synthesis, thermodynamic cost, fabrication and locality are outside the resource accounting. These qualifications remain attached to both the finite illustration and the asymptotic advantage.
 
 The [signed restart extension](../science/signed_restart_accounting.md) combines the same hidden fault with two observed tick directions. Both directions contribute to the output. A forward-tick block may contain several reverse ticks, so its elapsed time and net reward must be kept together when computing timing fluctuations.
+
+## How do clocks behave when early faults are strongly suppressed?
+
+Compare the logarithms of a power law and an exponentially suppressed early restart probability at a short interrogation time. Solve for the time scale at which a long experiment expects its first damaging event.
+
+[Follow the argument](../science/protected-start.md) · [Check the example](../verification/check_protected_start.py)
