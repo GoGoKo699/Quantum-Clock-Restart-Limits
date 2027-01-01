@@ -37,3 +37,7 @@ Use [source comparisons](../references/RELATED_WORK.md) to separate inherited in
 
 
 **[How a fault law changes the precision exponent](../science/renewal-faults.md)** — With independent Weibull fault times of shape s, optimal quantum and classical tick precisions grow respectively as R^(2s/(s+2)) and R^(s/(s+1)).
+
+## [How do clocks behave when early faults are strongly suppressed?](protected-start.md)
+
+If the restart distribution satisfies Pr(F≤t)=exp(−(γt)^(−s)), optimal quantum precision has order R²/(ln R)^(2/s) and classical precision has order R/(ln R)^(1/s).

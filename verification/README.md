@@ -86,3 +86,7 @@ Dependencies may be installed outside the checkout and located with `NODE_PATH`.
 
 
 Run [the how a fault law changes the precision exponent check](../verification/check_renewal_faults.py) with `python3 -B verification/check_renewal_faults.py` from the root. The example tests the formulas in [the derivation](../science/renewal-faults.md).
+
+## How do clocks behave when early faults are strongly suppressed?
+
+From the project root run `python3 verification/check_protected_start.py` with assertions enabled. Expect `OK` on the final line. The [derivation](../science/protected-start.md) explains the finite example and its limits.
